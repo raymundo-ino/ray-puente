@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b3d17">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>RAY Scanner · Puente</title>
+<title>RAY ONE · Puente</title>
 <style>
 :root{--g:#0b3d17;--g2:#14632a;--g3:#1d7a35;--y:#f5c400;--bg:#f3f6f4;--sf:#fff;--ln:#dfe7e2;--ink:#14231a;--mut:#617166;--ok:#15803d;--bad:#c0392b;--sh:0 10px 30px -18px rgba(0,40,10,.45)}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1511;--sf:#16201a;--ln:#26342b;--ink:#e6efe9;--mut:#93a59a;--sh:0 10px 30px -18px #000}}
@@ -142,10 +142,57 @@ button{font:inherit;color:inherit}
 .sp{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:sp .8s linear infinite}.sp.dk{border-color:rgba(0,0,0,.12);border-top-color:#14632a}
 @keyframes sp{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14231a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;max-width:92vw;box-shadow:0 10px 30px -10px #000;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;text-align:center}.toast.on{opacity:1}
+
+/* ---------- v17.20 · menú de módulos y Lecturas de Ahorro de agua ---------- */
+#mn,#agua{overflow:auto;display:none}#mn.on,#agua.on{display:block}
+.bk{width:40px;height:40px;border-radius:13px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;flex:none;cursor:pointer}
+.mods{display:flex;flex-direction:column;gap:12px}
+.mod{position:relative;width:100%;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;border:1.5px solid var(--ln);background:var(--sf);text-align:left;box-shadow:var(--sh);cursor:pointer;transition:transform .15s}
+.mod:active{transform:scale(.98)}
+.mod>span{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;flex:none;color:#fff;font-size:28px}
+.mod.sc>span{background:linear-gradient(150deg,#14632a,#0b3d17)}
+.mod.ag>span{background:linear-gradient(150deg,#4cb4ff,#1769c4)}
+.mod b{display:block;font-size:17px;font-weight:900}
+.mod small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.mod em{position:absolute;top:10px;right:12px;font-style:normal;font-size:11px;font-weight:900;padding:3px 8px;border-radius:99px;background:#fef3c7;color:#92400e}
+.mod .go{margin-left:auto;color:var(--mut);font-size:22px}
+.hd.ag{background:linear-gradient(150deg,#0a3d75,#1769c4 70%,#2b8ae6)}
+.rgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rgb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 12px;border-radius:15px;border:1.5px solid var(--ln);background:var(--sf);text-align:left;cursor:pointer;min-height:74px;position:relative}
+.rgb i{font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.rgb b{font-size:14px;line-height:1.2}
+.rgb small{font-size:11px;color:var(--mut)}
+.rgb.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--sf));box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.rgb.on:after{content:"✓";position:absolute;top:8px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.rgb.sep{border-style:dashed}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--mut) 12%,var(--sf));border:1px solid var(--ln)}
+.seg button{flex:1;min-height:38px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--sf);color:#1769c4;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.fl{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.fl>span{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.fl input{width:100%;min-height:46px;border-radius:13px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:16px;padding:0 13px}
+.vbox{display:flex;align-items:stretch;gap:8px}
+.vbox input{font-size:26px!important;font-weight:900;min-height:60px!important;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .fl{margin-top:12px}
+.warn{margin-top:10px;padding:10px 12px;border-radius:13px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:13px}
+@media (prefers-color-scheme:dark){.warn{background:#3a2210;border-color:#9a3412;color:#fdba74}}
+.ql{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ql li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--ln);border-left:4px solid var(--c);background:var(--sf)}
+.ql li div{flex:1;min-width:0}
+.ql b{display:block;font-size:14px}
+.ql small{display:block;font-size:12px;color:var(--mut)}
+.ql .v{font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ql button{border:0;background:transparent;color:var(--mut);font-size:20px;width:32px;height:32px;cursor:pointer}
+.btn.ag{background:linear-gradient(150deg,#1769c4,#0a3d75);border-color:#0a3d75;color:#fff}
+.btn.wide{width:100%}
+.lst{font-size:11.5px;color:var(--mut);margin-top:6px}
 </style>
 </head>
 <body>
+<section class="scr" id="mn"></section>
 <section class="scr" id="home"></section>
+<section class="scr" id="agua"></section>
 <section class="scr" id="cam">
  <div class="vw"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas><div class="flash" id="fl"></div>
   <div class="ctop"><button class="cb" data-a="cam-close" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="chint"><span id="hint">Apunta a la hoja</span></div><button class="cb" data-a="torch" id="torch" hidden aria-label="Flash">⚡</button><button class="cb" data-a="auto" id="autoB" aria-label="Disparo automático">A</button><label class="cb hd" aria-label="Cámara del celular · máxima calidad" title="Cámara del celular · máxima calidad">HD<input type="file" accept="image/*" capture="environment" id="hdIn" hidden></label></div>
@@ -839,11 +886,11 @@ function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){re
 function size(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},3200)}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
-function show(id){['home','cam','ed','crop','er','snd'].forEach(function(x){$(x).classList.toggle('on',x===id)})}
+function show(id){['mn','home','agua','cam','ed','crop','er','snd'].forEach(function(x){$(x).classList.toggle('on',x===id)})}
 var ICO={crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',rot:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',flt:'<circle cx="9" cy="10" r="5"/><circle cx="15" cy="14" r="5"/>',re:'<path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>',cam:'<path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/>',fx:'<path d="M15 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM5 20 16 9"/><path d="M19 13l.7 1.3L21 15l-1.3.7L19 17l-.7-1.3L17 15l1.3-.7z"/>',er:'<path d="M20 20H9L4 15a2 2 0 0 1 0-2.8l9-9a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L12 18"/><path d="M8.5 8.5l7 7"/>'};
 function ic(k,s){return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICO[k]+'</svg>'}
 /* ---------- vinculación ---------- */
-(function(){var h=location.hash.replace(/^#/,'');if(h.indexOf('v1.')===0){try{var j=JSON.parse(new TextDecoder().decode(unb64u(h.slice(3))));if(j&&j.u&&j.k&&j.b&&j.s){P={u:String(j.u).replace(/\/+$/,''),k:j.k,b:j.b,s:j.s,n:j.n||'RAY ONE',dev:(ls(KEY)||{}).dev||''};ls(KEY,P);ls(SENT,[])}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
+(function(){var h=location.hash.replace(/^#/,'');if(h.indexOf('v1.')===0){try{var j=JSON.parse(new TextDecoder().decode(unb64u(h.slice(3))));if(j&&j.u&&j.k&&j.b&&j.s){P={u:String(j.u).replace(/\/+$/,''),k:j.k,b:j.b,s:j.s,n:j.n||'RAY ONE',dev:(ls(KEY)||{}).dev||'',ag:j.ag&&typeof j.ag==='object'?j.ag:null};ls(KEY,P);ls(SENT,[])}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
  if(!P)P=ls(KEY)})();
 /* ---------- motor de RAY Scanner (el mismo de la computadora) ---------- */
 var CORE=$('coreSrc').textContent,K=(new Function(CORE+'\nreturn RAYSCAN_CORE()'))();
@@ -890,18 +937,18 @@ function rpc(fn,args){return fetch(P.u+'/rest/v1/rpc/'+fn,{method:'POST',headers
 function upload(path,body,onp){return new Promise(function(res,rej){var x=new XMLHttpRequest();x.open('POST',P.u+'/storage/v1/object/ray-puente/'+path);var h=H();Object.keys(h).forEach(function(k){x.setRequestHeader(k,h[k])});x.setRequestHeader('Content-Type','application/octet-stream');x.setRequestHeader('x-upsert','false');
  x.upload.onprogress=function(e){if(e.lengthComputable&&onp)onp(e.loaded)};x.onload=function(){if(x.status>=200&&x.status<300)res();else rej(new Error('HTTP '+x.status+' '+(x.responseText||'').slice(0,120)))};x.onerror=function(){rej(new Error('Sin conexión'))};x.send(new Blob([body]))})}
 var NET='';function ping(){if(!P)return;rpc('ray_puente_ping',{p_buzon:P.b}).then(function(j){NET=j&&j.ok?'ok:'+(j.pendientes||0):'unl';stHTML()},function(){NET='off';stHTML()})}
-function stHTML(){var el=$('st');if(!el)return;el.innerHTML=NET.indexOf('ok')===0?'<span class="dot ok"></span><span>Conectado'+(+NET.split(':')[1]?' · '+NET.split(':')[1]+' en la cola esperando a la computadora':' · la cola está vacía')+'</span>':NET==='unl'?'<span class="dot bad"></span><span>Este celular ya no está vinculado. Escanea un código nuevo desde RAY ONE.</span>':NET==='off'?'<span class="dot bad"></span><span>Sin internet: puedes escanear y enviar cuando haya señal.</span>':'<span class="dot"></span><span>Comprobando…</span>'}
+function stHTML(){var L=document.querySelectorAll('[data-st]');if(!L.length)return;var hh=NET.indexOf('ok')===0?'<span class="dot ok"></span><span>Conectado'+(+NET.split(':')[1]?' · '+NET.split(':')[1]+' en la cola esperando a la computadora':' · la cola está vacía')+'</span>':NET==='unl'?'<span class="dot bad"></span><span>Este celular ya no está vinculado. Escanea un código nuevo desde RAY ONE.</span>':NET==='off'?'<span class="dot bad"></span><span>Sin internet: puedes escanear y enviar cuando haya señal.</span>':'<span class="dot"></span><span>Comprobando…</span>';L.forEach(function(el){el.innerHTML=hh})}
 /* ---------- inicio ---------- */
 var EST={subiendo:['⏳','Incompleto: vuelve a enviarlo'],pendiente:['🕓','En la cola · esperando a la computadora'],recibido:['📥','Recibido · borrándose de la nube'],entregado:['✅','Guardado en RAY ONE']};
-function home(){show('home');var el=$('home');
+function home(){if(!P)return menu();show('home');var el=$('home');
  if(!P){el.innerHTML='<div class="hd"><div class="brand"><div class="logo"><b>RAY<i>ONE</i></b></div><div><h1>RAY Scanner</h1><p>Puente al celular</p></div></div></div><div class="wrap"><div class="card hero"><span>📱</span><h2>Vincula este celular</h2><p>En la computadora abre <b>RAY ONE › RAY Puente › Celulares › Vincular celular</b> y escanea el código QR con la cámara.</p></div></div>';return}
  var L=ls(SENT)||[];
- el.innerHTML='<div class="hd"><div class="brand"><div class="logo"><b>RAY<i>ONE</i></b></div><div><h1>RAY Scanner</h1><p>Escanea y envía a '+E(P.n)+'</p></div></div><div class="st" id="st"></div></div><div class="wrap">'
+ L=L.filter(function(x){return x.k!=='agua'});el.innerHTML='<div class="hd"><div class="brand"><button class="bk" data-a="menu" aria-label="Volver al menú">‹</button><div><h1>RAY Scanner</h1><p>Escanea y envía a '+E(P.n)+'</p></div></div><div class="st" data-st></div></div><div class="wrap">'
   +(PG.length?'<div class="card draft"><img src="'+(PG[0].thumb||'')+'" alt=""><div><b>Escaneo sin enviar</b><small>'+PG.length+(PG.length===1?' página':' páginas')+'</small></div><button class="btn pri" data-a="resume">Continuar</button></div>':'')
   +'<button class="big" data-a="scan"><span>'+ic('cam',30)+'</span><div><b>Escanear documento</b><small>Detecta la hoja, la endereza y la deja nítida</small></div></button>'
   +'<div class="sec"><label>🖼️ Fotos de la galería<small>Se recortan igual</small><input type="file" accept="image/*" multiple id="impImg"></label><label>📄 Archivo PDF<small>Se envía tal cual</small><input type="file" accept="application/pdf,.pdf" multiple id="impPdf"></label></div>'
   +'<section class="card"><h2>Enviados<em>se actualiza solo</em></h2><ul class="sent" id="sent">'+(L.length?L.map(function(x){var s=EST[x.e]||EST.pendiente,d=new Date(x.t);return '<li class="'+(x.e==='entregado'?'ok':x.e==='subiendo'?'err':'')+'"><i>'+s[0]+'</i><div><b>'+E(x.n)+'</b><small>'+x.c+(x.c===1?' archivo':' archivos')+' · '+d.toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+s[1]+'</small></div></li>'}).join(''):'<li class="empty">Aún no has enviado nada.</li>')+'</ul></section>'
-  +'<div style="text-align:center"><button class="link" data-a="unlink">Desvincular este celular</button></div></div>';stHTML()}
+  +'</div>';stHTML()}
 /* ---------- cámara con detección en vivo ---------- */
 var STREAM=null,TRACK=null,LIVE={q:null,ok:false,stable:0,t:0},AUTO=ls('rayPuenteAuto')!==false,TORCH=false,LOOP=0,CAPT=false;
 function camOpen(){show('cam');$('camErr').hidden=true;$('autoB').classList.toggle('on',AUTO);$('shot').classList.toggle('auto',AUTO);stack();
@@ -1033,16 +1080,85 @@ function savePdf(btn){var nm=(($('nm')||{}).value||'').trim()||defName();btn.dis
   if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:nm}).catch(function(){});var a=document.createElement('a'),url=URL.createObjectURL(f);a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000)})
  .catch(function(e){btn.disabled=false;say('No se pudo armar el PDF: '+(e&&e.message||e),'bad')})}
 function check(){var L=ls(SENT)||[],ids=L.filter(function(x){return x.e!=='entregado'}).map(function(x){return x.id});if(!P||!ids.length)return;
- rpc('ray_puente_estado',{p_buzon:P.b,p_ids:ids}).then(function(r){var m={};(r||[]).forEach(function(x){m[x.id]=x.estado});L.forEach(function(x){if(m[x.id])x.e=m[x.id]});ls(SENT,L);if($('home').classList.contains('on'))home()},function(){})}
+ rpc('ray_puente_estado',{p_buzon:P.b,p_ids:ids}).then(function(r){var m={};(r||[]).forEach(function(x){m[x.id]=x.estado});L.forEach(function(x){if(m[x.id])x.e=m[x.id]});ls(SENT,L);if($('home').classList.contains('on'))home();if($('mn').classList.contains('on'))menu();if($('agua').classList.contains('on'))aguaSent()},function(){})}
 /* importar */
 function importFiles(fs,pdf){camClose();var a=[].slice.call(fs||[]),imgs=[];a.forEach(function(f){var isPdf=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name);if(isPdf){if(f.size>MAXB){toast('«'+f.name+'» pesa más de 50 MB.');return}PG.push({id:rid(6),blob:f,pdf:true,name:f.name.replace(/\.pdf$/i,''),thumb:pdfThumb(),prev:pdfThumb(),quad:FULL,rot:0,filter:'original',adj:{}})}else imgs.push(f)});
  if(imgs.length){addBlobs(imgs)}saveDraft();setTimeout(function(){if(PG.length||PEND)waitEdit()},50)}
 function waitEdit(){if(PEND){show('ed');$('ed').innerHTML='<div class="stage"><div class="busy"><div class="sp"></div></div></div>';setTimeout(waitEdit,250);return}edit(PG.length-1)}
 function pdfThumb(){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160"><rect width="120" height="160" fill="#fff"/><path d="M30 20h42l20 20v100H30z" fill="#fde8e8" stroke="#c0392b" stroke-width="4"/><text x="60" y="110" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#c0392b">PDF</text></svg>')}
+
+/* ---------- v17.20 · menú de módulos ---------- */
+var AGQ='rayPuenteAguaCola_v1',AGU='rayPuenteAguaUni_v1',AGL='rayPuenteAguaUlt_v1',AGD='rayPuenteAguaForm_v1';
+var AGR=[{k:'p',r:'Registro 1',n:'Principal',c:'#1f7a53'},{k:'d1',r:'Registro 2',n:'Distribuidor 1',c:'#2f6fb2'},{k:'d2',r:'Registro 3',n:'Distribuidor 2',c:'#8a5cc7'},{k:'s',r:'Registro 4',n:'Salida',c:'#b8892b'}];
+var UNN={m3:'m³',L:'L',gal:'gal'};
+function agNames(){var o=P&&P.ag&&typeof P.ag==='object'?P.ag:{};return AGR.map(function(r){return {k:r.k,r:r.r,c:r.c,n:typeof o[r.k]==='string'&&o[r.k].trim()?o[r.k].trim().slice(0,40):r.n}})}
+function menu(){show('mn');var el=$('mn');
+ if(!P){el.innerHTML='<div class="hd"><div class="brand"><div class="logo"><b>RAY<i>ONE</i></b></div><div><h1>RAY ONE</h1><p>Puente al celular</p></div></div></div><div class="wrap"><div class="card hero"><span>📱</span><h2>Vincula este celular</h2><p>En la computadora abre <b>RAY ONE › RAY Puente › Celulares › Vincular celular</b> y escanea el código QR con la cámara.</p></div></div>';return}
+ var L=ls(SENT)||[],pd=function(k){return L.filter(function(x){return (x.k==='agua')===(k==='agua')&&x.e!=='entregado'}).length},q=(ls(AGQ)||[]).length,pS=pd('doc'),pA=pd('agua');
+ el.innerHTML='<div class="hd"><div class="brand"><div class="logo"><b>RAY<i>ONE</i></b></div><div><h1>RAY ONE</h1><p>Puente al celular · envía a '+E(P.n)+'</p></div></div><div class="st" data-st></div></div><div class="wrap">'
+  +'<div class="mods"><button class="mod sc" data-a="m-scan"><span>📄</span><div><b>RAY Scanner</b><small>Escanea hojas o elige PDF y envíalos a RAY ONE</small></div>'+(PG.length?'<em>Escaneo sin enviar</em>':pS?'<em>'+pS+' en camino</em>':'')+'<i class="go">›</i></button>'
+  +'<button class="mod ag" data-a="m-agua"><span>💧</span><div><b>Ahorro de agua</b><small>Lecturas de los registros: llegan a Ahorro de agua › Registros</small></div>'+(q?'<em>'+q+' por enviar</em>':pA?'<em>'+pA+' en camino</em>':'')+'<i class="go">›</i></button></div>'
+  +'<p class="lst" style="text-align:center">Todo se cifra en este celular y espera en la cola hasta que RAY ONE lo recibe, aunque la computadora esté apagada ahora.</p>'
+  +'<div style="text-align:center"><button class="link" data-a="unlink">Desvincular este celular</button></div></div>';stHTML()}
+/* ---------- v17.20 · Ahorro de agua: lecturas de los registros ---------- */
+var AF=null,AGBUSY=false;
+function two(n){return (n<10?'0':'')+n}
+function hoy(){var d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())}
+function ahora(){var d=new Date();return two(d.getHours())+':'+two(d.getMinutes())}
+function agForm(){if(!AF){var s=ls(AGD)||{};AF={reg:s.reg||'',tipo:s.tipo==='vol'?'vol':'lect',ni:'',v:'',f:'',h:'',obs:''}}return AF}
+function agSave(){var f=agForm();ls(AGD,{reg:f.reg,tipo:f.tipo})}
+function agUnit(k){var o=ls(AGU)||{};return UNN[o[k]]?o[k]:'m3'}
+function agRead(){var f=agForm(),g=function(i){var x=$(i);return x?x.value:null};if(g('agV')!=null)f.v=g('agV');if(g('agF')!=null)f.f=g('agF');if(g('agH')!=null)f.h=g('agH');if(g('agO')!=null)f.obs=g('agO');var d=g('agDev');if(d!=null){P.dev=d.trim().slice(0,40);ls(KEY,P)}}
+function num(t){t=String(t==null?'':t).replace(/\s+/g,'').replace(/,/g,'');if(!/^\d*\.?\d+$|^\d+\.$/.test(t))return NaN;return parseFloat(t)}
+function toL(v,u){return u==='m3'?v*1000:u==='gal'?v*3.785411784:v}
+function fmt(v){return Number(v).toLocaleString('en-US',{maximumFractionDigits:3})}
+function agWarn(){var f=agForm(),el=$('agW');if(!el)return;var v=num(f.v),last=(ls(AGL)||{})[f.reg],u=agUnit(f.reg);
+ if(f.tipo==='lect'&&last&&isFinite(v)&&toL(v,u)<toL(last.v,last.u)&&f.ni!=='0'){el.hidden=false;el.innerHTML='↺ Es menor que la última lectura que enviaste de este registro ('+fmt(last.v)+' '+UNN[last.u]+' el '+E(last.f)+'). En RAY ONE se marcará como <b>Nuevo inicio</b>: se guarda su lectura pero no se suma ni se resta con la anterior.'}else el.hidden=true}
+function aguaSent(){var el=$('agS');if(!el)return;var L=(ls(SENT)||[]).filter(function(x){return x.k==='agua'});
+ el.innerHTML=L.length?L.map(function(x){var s=EST[x.e]||EST.pendiente,d=new Date(x.t);return '<li class="'+(x.e==='entregado'?'ok':x.e==='subiendo'?'err':'')+'"><i>'+s[0]+'</i><div><b>'+(x.c===1?'1 lectura':x.c+' lecturas')+'</b><small>'+E((x.r||[]).join(' · '))+'</small><small>'+d.toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(x.e==='entregado'?'Guardadas en Ahorro de agua':s[1])+'</small></div></li>'}).join(''):'<li class="empty">Aún no has enviado lecturas.</li>'}
+function agua(){if(!P)return menu();show('agua');var f=agForm(),R=agNames(),Q=ls(AGQ)||[],LA=ls(AGL)||{},u=f.reg?agUnit(f.reg):'m3';if(!f.f)f.f=hoy();if(!f.h)f.h=ahora();var el=$('agua');
+ el.innerHTML='<div class="hd ag"><div class="brand"><button class="bk" data-a="menu" aria-label="Volver al menú">‹</button><div><h1>Ahorro de agua</h1><p>Lecturas de los registros · a '+E(P.n)+'</p></div></div><div class="st" data-st></div></div><div class="wrap">'
+  +'<section class="card"><h2>Nueva lectura</h2><div class="rgs">'+R.map(function(r){var l=LA[r.k];return '<button class="rgb'+(f.reg===r.k?' on':'')+(r.k==='s'?' sep':'')+'" style="--c:'+r.c+'" data-a="ag-reg" data-v="'+r.k+'"><i>'+r.r+'</i><b>'+E(r.n)+'</b><small>'+(l?'Última: '+fmt(l.v)+' '+UNN[l.u]+' · '+E(l.f.slice(8)+'/'+l.f.slice(5,7)):'Sin lecturas enviadas')+'</small></button>'}).join('')+'</div>'
+  +'<div class="fl"><span>Tipo</span><div class="seg"><button class="'+(f.tipo==='lect'?'on':'')+'" data-a="ag-tipo" data-v="lect">Lectura del medidor</button><button class="'+(f.tipo==='vol'?'on':'')+'" data-a="ag-tipo" data-v="vol">Cantidad del periodo</button></div></div>'
+  +'<div class="fl"><span>'+(f.tipo==='lect'?'Lectura del medidor':'Cantidad')+'</span><div class="vbox"><input id="agV" inputmode="decimal" autocomplete="off" placeholder="0" value="'+E(f.v)+'"></div><div class="seg">'+['m3','L','gal'].map(function(x){return '<button class="'+(u===x?'on':'')+'" data-a="ag-u" data-v="'+x+'">'+UNN[x]+'</button>'}).join('')+'</div></div>'
+  +'<div class="two"><label class="fl"><span>Fecha</span><input id="agF" type="date" max="'+hoy()+'" value="'+E(f.f)+'"></label><label class="fl"><span>Hora</span><input id="agH" type="time" value="'+E(f.h)+'"></label></div>'
+  +(f.tipo==='lect'?'<div class="fl"><span>Nuevo inicio</span><div class="seg">'+[['','Automático'],['1','Sí'],['0','No']].map(function(x){return '<button class="'+(f.ni===x[0]?'on':'')+'" data-a="ag-ni" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><small class="lst">Automático: RAY ONE lo marca solo si la lectura es menor que la anterior.</small></div>':'')
+  +'<div class="warn" id="agW" hidden></div>'
+  +'<label class="fl"><span>Observaciones (opcional)</span><input id="agO" maxlength="300" value="'+E(f.obs)+'" placeholder="Ej. Se cambió el medidor"></label>'
+  +'<div class="acts" style="margin-top:14px"><button class="btn ag wide" data-a="ag-add">＋ Agregar a la lista</button></div></section>'
+  +'<section class="card"><h2>Por enviar<em>'+(Q.length?Q.length:'')+'</em></h2>'+(Q.length?'<ul class="ql">'+Q.map(function(x,i){var r=R.filter(function(y){return y.k===x.reg})[0]||R[0];return '<li style="--c:'+r.c+'"><div><b>'+E(r.n)+'</b><small>'+(x.tipo==='lect'?'Lectura':'Cantidad')+' · '+E(x.fecha.slice(8)+'/'+x.fecha.slice(5,7))+' '+E(x.hora)+(x.ni===true?' · ↺ Nuevo inicio':x.ni===false?' · sin Nuevo inicio':'')+(x.obs?' · '+E(x.obs):'')+'</small></div><span class="v">'+fmt(x.valor)+' '+UNN[x.unidad]+'</span><button data-a="ag-del" data-v="'+i+'" aria-label="Quitar">×</button></li>'}).join('')+'</ul>'
+   +'<label class="f" style="margin-top:12px"><span>Nombre de este celular (lo verás en RAY ONE)</span><input id="agDev" maxlength="40" placeholder="Ej. Celular de Raymundo" value="'+E(P.dev||'')+'"></label><div class="prog"><i id="agPb"></i></div><p class="msg" id="agMsg">Se cifran en este celular y llegan a <b>Ahorro de agua › Registros</b>, aunque la computadora esté apagada ahora.</p><div class="acts"><button class="btn ag wide" data-a="ag-send" id="agSend">⬆ Enviar '+(Q.length===1?'1 lectura':Q.length+' lecturas')+' a RAY ONE</button></div>'
+   :'<p class="empty">Agrega las lecturas de los registros; puedes juntar las cuatro y enviarlas juntas.</p>')+'</section>'
+  +'<section class="card"><h2>Enviadas<em>se actualiza solo</em></h2><ul class="sent" id="agS"></ul></section></div>';
+ aguaSent();agWarn();stHTML()}
+function agMsg(t,c){var m=$('agMsg');if(m){m.className='msg'+(c?' '+c:'');m.innerHTML=t}}
+function agAdd(){agRead();var f=agForm(),v=num(f.v),u=f.reg?agUnit(f.reg):'m3',err='';
+ if(!f.reg)err='Elige el registro.';else if(!isFinite(v))err='Escribe la '+(f.tipo==='lect'?'lectura':'cantidad')+' con números (sin letras).';else if(v<0||v>1e12)err='Revisa la cantidad.';else if(!/^\d{4}-\d{2}-\d{2}$/.test(f.f))err='Escribe la fecha.';else if(f.f>hoy())err='La fecha no puede ser futura.';else if(!/^\d{2}:\d{2}$/.test(f.h))err='Escribe la hora.';
+ if(err){toast(err);return}
+ var x={reg:f.reg,fecha:f.f,hora:f.h,tipo:f.tipo,valor:Math.round(v*1000)/1000,unidad:u,obs:String(f.obs||'').trim().slice(0,300)};if(f.tipo==='lect'&&(f.ni==='1'||f.ni==='0'))x.ni=f.ni==='1';
+ var Q=ls(AGQ)||[];if(Q.some(function(y){return y.reg===x.reg&&y.fecha===x.fecha&&y.hora===x.hora&&y.tipo===x.tipo&&y.valor===x.valor&&y.unidad===x.unidad})){toast('Esa lectura ya está en la lista.');return}
+ if(Q.length>=40){toast('La lista ya tiene 40 lecturas: envíalas primero.');return}
+ Q.push(x);ls(AGQ,Q);var R=agNames(),nx=R[(R.findIndex(function(r){return r.k===f.reg})+1)%R.length];
+ toast('Agregada: '+(R.filter(function(r){return r.k===f.reg})[0]||{}).n+' · '+fmt(x.valor)+' '+UNN[u]);f.v='';f.obs='';f.ni='';f.reg=Q.some(function(y){return y.reg===nx.k&&y.fecha===f.f})?f.reg:nx.k;agSave();agua();var i=$('agV');if(i)i.focus()}
+function agSend(){if(AGBUSY)return;agRead();var Q=ls(AGQ)||[];if(!Q.length)return;AGBUSY=true;var b=$('agSend');if(b)b.disabled=true;var id=rid(16),dev=P.dev||'',R=agNames(),pay={v:1,tipo:'agua',creado:new Date().toISOString(),lecturas:Q},u=new TextEncoder().encode(JSON.stringify(pay)),part={p:P.b+'/'+id+'/0.bin',n:'lecturas.json',t:'application/json',s:u.length},enc=null;
+ agMsg('Cifrando en el celular…');
+ crypto.subtle.digest('SHA-256',u).then(function(hh){part.h=hex(hh);return seal(u)}).then(function(e){enc=e;var meta={v:1,tipo:'agua',nombre:'Lecturas de Ahorro de agua · '+(Q.length===1?'1 lectura':Q.length+' lecturas'),disp:dev||'Celular',creado:pay.creado,partes:[part]};return seal(new TextEncoder().encode(JSON.stringify(meta)))})
+ .then(function(m){agMsg('Avisando a la cola…');return rpc('ray_puente_encolar',{p_buzon:P.b,p_id:id,p_meta:b64u(m),p_partes:1,p_bytes:enc.length})})
+ .then(function(){agMsg('Subiendo…');return upload(part.p,enc,function(l){var pb=$('agPb');if(pb)pb.style.width=Math.round(l/enc.length*100)+'%'})})
+ .then(function(){return rpc('ray_puente_listo',{p_buzon:P.b,p_id:id})}).then(function(){var L=ls(SENT)||[],LA=ls(AGL)||{};
+  L.unshift({id:id,n:'Lecturas de Ahorro de agua',c:Q.length,t:Date.now(),e:'pendiente',k:'agua',r:Q.map(function(x){var r=R.filter(function(y){return y.k===x.reg})[0];return (r?r.n:x.reg)+' '+fmt(x.valor)+' '+UNN[x.unidad]})});ls(SENT,L.slice(0,30));
+  Q.forEach(function(x){if(x.tipo==='lect'){var o=LA[x.reg];if(!o||(x.fecha+x.hora)>=(o.f+(o.h||'')))LA[x.reg]={v:x.valor,u:x.unidad,f:x.fecha,h:x.hora}}});ls(AGL,LA);
+  ls(AGQ,[]);AGBUSY=false;toast('Enviadas. Llegarán a Ahorro de agua › Registros aunque la computadora esté apagada ahora.');agua();ping();check()})
+ .catch(function(e){AGBUSY=false;var bb=$('agSend');if(bb)bb.disabled=false;var t=String(e&&e.message||e);agMsg(/buzon/.test(t)?'Este celular ya no está vinculado. Escanea un código nuevo desde RAY ONE.':/llena/.test(t)?'La cola está llena: abre RAY ONE en la computadora para que reciba lo pendiente.':/Sin conexión|Failed to fetch|NetworkError|Load failed/i.test(t)?'Sin conexión. Revisa la señal y vuelve a tocar «Enviar»; tus lecturas siguen aquí.':'No se pudo enviar: '+E(t),'bad')})}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='agV'){agForm().v=e.target.value;agWarn()}});
 /* ---------- eventos ---------- */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.disabled)return;var a=b.dataset.a,v=b.dataset.v,pg=PG[CUR];
  switch(a){
   case 'scan':return camOpen();case 'resume':return edit(0);
+  case 'menu':camClose();agRead();return menu();case 'm-scan':return home();case 'm-agua':return agua();
+  case 'ag-reg':agRead();agForm().reg=v;agSave();return agua();case 'ag-tipo':agRead();agForm().tipo=v;agSave();return agua();case 'ag-ni':agRead();agForm().ni=v;return agua();
+  case 'ag-u':agRead();if(!agForm().reg){toast('Primero elige el registro.');return}var uu=ls(AGU)||{};uu[agForm().reg]=v;ls(AGU,uu);return agua();
+  case 'ag-add':return agAdd();case 'ag-send':return agSend();case 'ag-del':var Qd=ls(AGQ)||[];Qd.splice(+v,1);ls(AGQ,Qd);return agua();
   case 'cam-close':camClose();return PG.length?edit(PG.length-1):home();
   case 'shot':return shoot();
   case 'auto':AUTO=!AUTO;ls('rayPuenteAuto',AUTO);b.classList.toggle('on',AUTO);$('shot').classList.toggle('auto',AUTO);toast(AUTO?'Disparo automático activado':'Disparo automático desactivado');return;
@@ -1074,7 +1190,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-a]')
   case 'crop-auto':if(!CR)return;var pp=CR.pg,keep=pp.quad;toast('Buscando la hoja…');autoDetect(pp).then(function(){if(!CR)return;CR.q=K.order(pp.quad).map(function(x){return x.slice()});pp.quad=keep;cpoly()});return;
   case 'crop-all':if(CR){CR.q=FULL.map(function(x){return x.slice()});cpoly()}return;
   case 'send':return send();case 'pdf':return savePdf(b);
-  case 'unlink':if(!confirm('¿Desvincular este celular? Lo que ya está en la cola se queda ahí hasta que RAY ONE lo reciba.'))return;rpc('ray_puente_revocar',{p_buzon:P.b}).catch(function(){}).then(function(){localStorage.removeItem(KEY);P=null;CK=null;home()});return}});
+  case 'unlink':if(!confirm('¿Desvincular este celular? Lo que ya está en la cola se queda ahí hasta que RAY ONE lo reciba.'))return;rpc('ray_puente_revocar',{p_buzon:P.b}).catch(function(){}).then(function(){localStorage.removeItem(KEY);P=null;CK=null;menu()});return}});
 document.addEventListener('change',function(e){var t=e.target;if(t.id==='galIn'||t.id==='impImg'||t.id==='impPdf'||t.id==='fbIn'||t.id==='hdIn'){var fs=t.files;if(t.id==='hdIn'&&$('cam').classList.contains('on')&&!STREAM)setTimeout(camOpen,300);if(t.id==='galIn'||t.id==='fbIn'||t.id==='hdIn'){[].slice.call(fs).forEach(function(f){if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name))importFiles([f]);else addBlobs([f])})}else{camClose();importFiles(fs)}t.value=''}
  if(t.dataset.adj){var pg=PG[CUR];pg.adj[t.dataset.adj]=+t.value;upd(pg)}
  if(t.dataset.fx){var pg2=PG[CUR],f2=Object.assign({},pg2.fx||{});f2[t.dataset.fx]=+t.value;setFx(pg2,f2);upd(pg2)}
@@ -1086,8 +1202,8 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
 ['pointerup','pointercancel','pointerleave'].forEach(function(ev){document.addEventListener(ev,function(e){if(!CMP)return;if(ev==='pointerleave'&&!(e.target.closest&&e.target.closest('[data-cmp]')))return;CMP=false;var pg=PG[CUR],im=document.querySelector('#stg img'),b=document.querySelector('[data-cmp]');if(b)b.classList.remove('on');if(pg&&im&&pg.prev)im.src=pg.prev},true)});
 window.addEventListener('resize',function(){if(CR)crop()});
 /* arranque */
-loadDraft().then(function(L){PG=L.map(function(x){return {id:x.id,blob:x.blob,w:x.w,h:x.h,quad:x.quad,auto:x.auto,filter:x.filter,rot:x.rot,adj:x.adj||{},fx:K.fxSafe(x.fx),thumb:x.thumb,prev:x.pdf?x.thumb:'',pdf:x.pdf,name:x.name}});PG.forEach(function(pg){if(!pg.pdf)refresh(pg)});home();ping();check()});
-setInterval(function(){if(document.visibilityState==='visible'&&$('home').classList.contains('on')){check();ping()}},15000);
+loadDraft().then(function(L){PG=L.map(function(x){return {id:x.id,blob:x.blob,w:x.w,h:x.h,quad:x.quad,auto:x.auto,filter:x.filter,rot:x.rot,adj:x.adj||{},fx:K.fxSafe(x.fx),thumb:x.thumb,prev:x.pdf?x.thumb:'',pdf:x.pdf,name:x.name}});PG.forEach(function(pg){if(!pg.pdf)refresh(pg)});menu();ping();check()});
+setInterval(function(){if(document.visibilityState==='visible'&&($('home').classList.contains('on')||$('mn').classList.contains('on')||$('agua').classList.contains('on'))){check();ping()}},15000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&STREAM&&!$('cam').classList.contains('on'))camClose()});
 </script>
 </body>
