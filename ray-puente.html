@@ -99,7 +99,7 @@ button{font:inherit;color:inherit}
 .fxs{display:grid;grid-template-columns:1fr 92px 38px;align-items:center;gap:8px;font-size:12.5px;color:#e5e7eb;font-weight:700}
 .fxs span{display:flex;flex-direction:column;line-height:1.15}.fxs small{font-size:10.5px;color:#94a3b8;font-weight:600}
 .fxs input{width:100%;accent-color:#f5c400}.fxs output{font-size:11.5px;color:#f5c400;text-align:right;font-weight:800}
-.fxt{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.fxt{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
 .fxt button{height:38px;border-radius:11px;border:1.5px solid rgba(255,255,255,.14);background:none;color:#cbd5e1;font:inherit;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
 .fxt button b{font-size:14px}.fxt button.on{border-color:#f5c400;background:rgba(245,196,0,.14);color:#f5c400}
 .fxall{height:34px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#cbd5e1;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
@@ -136,6 +136,13 @@ button{font:inherit;color:inherit}
 .grid figure{margin:0;position:relative}.grid figcaption{position:absolute;left:4px;bottom:4px;font:800 11px/1 Arial;background:rgba(0,0,0,.6);color:#fff;padding:2px 5px;border-radius:5px}
 .f{display:flex;flex-direction:column;gap:5px;margin-top:12px}.f span{font-size:12px;font-weight:700;color:var(--mut)}
 .f input{height:46px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);padding:0 12px;font:inherit;outline:none}.f input:focus{border-color:var(--g2)}
+.dsf{margin-top:14px}.dsl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:7px}
+.dsg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dsi{display:flex;align-items:center;gap:8px;text-align:left;padding:9px 10px;border-radius:13px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+.dsi i{font-style:normal;font-size:20px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(22,163,74,.1);flex:none}
+.dsi span{display:flex;flex-direction:column;min-width:0}.dsi b{font-size:12.5px;line-height:1.2}.dsi small{font-size:10.5px;color:var(--mut);line-height:1.25;margin-top:2px}
+.dsi.on{border-color:var(--g2);background:rgba(22,163,74,.1);box-shadow:0 0 0 2px rgba(22,163,74,.22)}.dsi.on i{background:linear-gradient(135deg,#16a34a,#0f6b3a);color:#fff}
+.dsh{font-size:11.5px;color:var(--mut);margin:8px 2px 0;line-height:1.4}.sent .sds{display:block;color:var(--g2);font-weight:700;margin-top:2px}
 .prog{height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:12px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#f5c400);transition:width .2s}
 .msg{font-size:13px;margin:8px 0 0;color:var(--mut)}.msg.bad{color:var(--bad);font-weight:700}
 .acts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
@@ -796,12 +803,46 @@ function fingers(CH,w,h){var f=Math.max(1,Math.round(Math.max(w,h)/300)),sw=Math
  Sm=dil(Sm,sw,sh,Math.max(1,Math.round(0.008*Math.max(sw,sh))));
  var M=new Uint8Array(w*h);for(y=0;y<h;y++){var sy2=((y/f)|0)*sw;for(x=0;x<w;x++)M[y*w+x]=Sm[sy2+((x/f)|0)]}return M}
 
+/* --- perforaciones: agujeros redondos de la perforadora cerca de las orillas.
+   Muestran lo que hay detrás de la hoja (casi siempre más oscuro que el papel).
+   Se aceptan solo círculos aislados (anillo de papel alrededor), del tamaño de una perforación
+   y dentro de la franja de la orilla; uno solo debe ser muy redondo, dos o más deben estar alineados. --- */
+function holes(CH,w,h){var f=Math.max(1,Math.round(Math.max(w,h)/700)),sw=Math.ceil(w/f),sh=Math.ceil(h/f),N=sw*sh,Ls=new Float32Array(N),ct=new Float32Array(N),x,y,i;
+ for(y=0;y<h;y++){var sy=((y/f)|0)*sw;for(x=0;x<w;x++){var p=y*w+x,j=sy+((x/f)|0);Ls[j]+=0.299*CH[0][p]+0.587*CH[1][p]+0.114*CH[2][p];ct[j]++}}
+ for(i=0;i<N;i++)Ls[i]/=ct[i];
+ var so=Array.prototype.slice.call(Ls).sort(function(a,b){return a-b}),P=so[Math.floor(N*0.8)];if(P<90)return null;
+ var S=new Uint8Array(N);for(i=0;i<N;i++)if(Ls[i]<P*0.72)S[i]=1;
+ var cc=components(S,sw,sh),nc=cc.areas.length,mn=Math.min(sw,sh),dMin=0.016*mn,dMax=0.075*mn,bb=[],sm=new Float64Array(nc),sq=new Float64Array(nc),c;
+ for(c=0;c<nc;c++)bb.push([1e9,1e9,-1,-1]);
+ for(i=0;i<N;i++){var l=cc.lab[i];if(!l)continue;var X=i%sw,Y=(i-X)/sw,B=bb[l];if(X<B[0])B[0]=X;if(Y<B[1])B[1]=Y;if(X>B[2])B[2]=X;if(Y>B[3])B[3]=Y;sm[l]+=Ls[i];sq[l]+=Ls[i]*Ls[i]}
+ var cand=[];
+ for(c=1;c<nc;c++){var q=bb[c],bw=q[2]-q[0]+1,bh=q[3]-q[1]+1,a=cc.areas[c];if(a<6)continue;var d=(bw+bh)/2;if(d<dMin||d>dMax)continue;
+  if(Math.max(bw,bh)/Math.min(bw,bh)>1.45)continue;var fill=a/(bw*bh);if(fill<0.62||fill>0.93)continue;
+  if(q[0]<=0||q[1]<=0||q[2]>=sw-1||q[3]>=sh-1)continue;
+  var cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,r=d/2,side=cx<0.14*sw?'l':cx>0.86*sw?'r':cy<0.12*sh?'t':cy>0.88*sh?'b':'';if(!side)continue;
+  var mu=sm[c]/a,sd=Math.sqrt(Math.max(0,sq[c]/a-mu*mu));if(sd>0.28*(P-mu))continue;
+  /* macizo por dentro: un logotipo o una letra tienen partes claras adentro; una perforación no */
+  var inn=0,tin=0,r7=r*0.7;for(var yy0=Math.ceil(cy-r7);yy0<=cy+r7;yy0++)for(var xx0=Math.ceil(cx-r7);xx0<=cx+r7;xx0++){if((xx0-cx)*(xx0-cx)+(yy0-cy)*(yy0-cy)>r7*r7)continue;tin++;if(cc.lab[yy0*sw+xx0]===c)inn++}
+  if(!tin||inn/tin<0.95)continue;
+  /* anillo de papel alrededor (1.25 r a 1.9 r) */
+  var tot=0,pap=0;for(var k=0;k<48;k++){var an=k*Math.PI/24;for(var rr=1.25;rr<=1.9;rr+=0.32){var xx=Math.round(cx+Math.cos(an)*r*rr),yy=Math.round(cy+Math.sin(an)*r*rr);if(xx<0||yy<0||xx>=sw||yy>=sh)continue;tot++;if(Ls[yy*sw+xx]>P*0.84)pap++}}
+  if(!tot||pap/tot<0.86)continue;
+  var circ=a/(Math.PI*r*r);if(circ<0.72||circ>1.2)continue;
+  cand.push({x:cx,y:cy,r:r,s:side,f:fill,c:circ,ring:pap/tot})}
+ if(!cand.length)return null;
+ var tol=0.035*mn,acc=cand.filter(function(A){var al=cand.filter(function(B){return B!==A&&B.s===A.s&&(A.s==='l'||A.s==='r'?Math.abs(B.x-A.x)<tol:Math.abs(B.y-A.y)<tol)&&Math.abs(B.r-A.r)<0.35*A.r}).length;
+  return al>=1||(A.c>0.86&&A.c<1.14&&A.f>0.7&&A.f<0.88&&A.ring>0.95&&(A.s==='l'||A.s==='r'?Math.min(A.x,sw-A.x)<0.1*sw:Math.min(A.y,sh-A.y)<0.09*sh))});
+ if(!acc.length)return null;
+ var M=new Uint8Array(w*h);acc.forEach(function(A){var X0=(A.x+0.5)*f,Y0=(A.y+0.5)*f,R=A.r*f*1.4+2,R2=R*R;
+  for(var yy=Math.max(0,Math.floor(Y0-R));yy<=Math.min(h-1,Math.ceil(Y0+R));yy++)for(var xx=Math.max(0,Math.floor(X0-R));xx<=Math.min(w-1,Math.ceil(X0+R));xx++){var dx=xx-X0,dy=yy-Y0;if(dx*dx+dy*dy<=R2)M[yy*w+xx]=1}});
+ M.n=acc.length;return M}
+
 /* --- ajustes de limpieza: valida y acota lo que llega (también lo que llega del celular) --- */
-function fxSafe(f){if(!f||typeof f!=='object')return null;var nn=function(v){v=Math.round(+v||0);return v<0?0:v>100?100:v},o={sh:nn(f.sh),pl:nn(f.pl),tr:nn(f.tr),dd:f.dd?1:0,mn:f.mn?1:0,mo:f.mo?1:0},mk=[],tot=0;
+function fxSafe(f){if(!f||typeof f!=='object')return null;var nn=function(v){v=Math.round(+v||0);return v<0?0:v>100?100:v},o={sh:nn(f.sh),pl:nn(f.pl),tr:nn(f.tr),dd:f.dd?1:0,mn:f.mn?1:0,mo:f.mo?1:0,pf:f.pf?1:0},mk=[],tot=0;
  if(Array.isArray(f.mk))f.mk.slice(0,80).forEach(function(s){if(!s||!Array.isArray(s.p))return;var rr=+s.r;if(!(rr>0))return;rr=Math.min(0.08,Math.max(0.002,rr));var p=[];
   s.p.forEach(function(a){if(tot>=3000||!Array.isArray(a)||a.length!==2)return;var x=+a[0],y=+a[1];if(!(x>=-0.1&&x<=1.1&&y>=-0.1&&y<=1.1))return;p.push([Math.round(x*1e4)/1e4,Math.round(y*1e4)/1e4]);tot++});
   if(p.length)mk.push({m:s.m==='c'?'c':'a',r:Math.round(rr*1e4)/1e4,p:p})});
- if(mk.length)o.mk=mk;return (o.sh||o.pl||o.tr||o.dd||o.mn||o.mo||mk.length)?o:null}
+ if(!o.pf)delete o.pf;if(mk.length)o.mk=mk;return (o.sh||o.pl||o.tr||o.dd||o.mn||o.mo||o.pf||mk.length)?o:null}
 
 /* --- limpieza completa (sobre la hoja ya enderezada, antes de girarla y del filtro) ---
    sh: sombras y reflejos · pl: arrugas y pliegues · tr: texto traspasado (0..100)
@@ -810,8 +851,9 @@ function clean(img,fx){fx=fxSafe(fx);if(!fx)return img;var w=img.w,h=img.h,n=w*h
  if(fx.mo)demoire(img);
  var CH=chans(d,n);
  if(fx.dd){var FM=fingers(CH,w,h);if(FM){var Lr=new Float32Array(n);for(i=0;i<n;i++)Lr[i]=0.299*CH[0][i]+0.587*CH[1][i]+0.114*CH[2][i];var Pw=median(Lr,7)*0.9,Kw=new Float32Array(n);for(i=0;i<n;i++)Kw[i]=Lr[i]>=Pw?1:0.04;inpaint(CH,w,h,FM,Kw)}}
+ var PF=null;if(fx.pf){PF=holes(CH,w,h);if(PF){var Lh=new Float32Array(n);for(i=0;i<n;i++)Lh[i]=0.299*CH[0][i]+0.587*CH[1][i]+0.114*CH[2][i];var Ph=median(Lh,7)*0.9,Kh=new Float32Array(n);for(i=0;i<n;i++)Kh[i]=Lh[i]>=Ph?1:0.03;inpaint(CH,w,h,PF,Kh);Lh=Kh=null}}
  var sh=fx.sh/100,pl=fx.pl/100,tr=fx.tr/100,mk=fx.mk||null;
- if(!(sh||pl||tr||fx.mn||mk||fx.dd)){return img}
+ if(!(sh||pl||tr||fx.mn||mk)){if(fx.dd||PF){for(i=0;i<n;i++){d[i*4]=clamp(CH[0][i]);d[i*4+1]=clamp(CH[1][i]);d[i*4+2]=clamp(CH[2][i])}}return img}
  /* papel: fondo de cada canal (iluminación). Con «pliegues» se sigue también el sombreado de los dobleces */
  var BG=[];for(c=0;c<3;c++){var b=background(CH[c],w,h);if(pl){var md=background(CH[c],w,h,420,2);for(i=0;i<n;i++){var lo=b[i]*0.8,v=md[i]<lo?lo:md[i];b[i]=b[i]+(v-b[i])*pl}}BG.push(b)}
  /* (v15.7: menos memoria — la salida se escribe sobre los mismos canales) */
@@ -866,7 +908,7 @@ function pdf(pages,title){var enc=function(s){var u=new Uint8Array(s.length);for
  put('trailer\n<< /Size '+(info+1)+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xo+'\n%%EOF\n');
  var out=new Uint8Array(len),o=0;parts.forEach(function(u){out.set(u,o);o+=u.length});return out}
 
-return {detect:detect,refine:refine,orient:orient,warp:warp,outSize:outSize,rotate:rotate,filter:filter,pdf:pdf,homog:homog,order:order,clean:clean,fxSafe:fxSafe,aspect:aspect}}</script>
+return {detect:detect,refine:refine,orient:orient,warp:warp,outSize:outSize,rotate:rotate,filter:filter,pdf:pdf,homog:homog,order:order,clean:clean,fxSafe:fxSafe,aspect:aspect,holes:function(img){var CH=chans(img.data,img.w*img.h),M=holes(CH,img.w,img.h);return M?M.n:0}}}</script>
 <script>
 'use strict';
 /* RAY Scanner · Puente (celular). Escanea como RAY Scanner (mismo motor: detección de orillas, recorte en
@@ -890,7 +932,7 @@ function show(id){['mn','home','agua','cam','ed','crop','er','snd'].forEach(func
 var ICO={crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',rot:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',flt:'<circle cx="9" cy="10" r="5"/><circle cx="15" cy="14" r="5"/>',re:'<path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>',cam:'<path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/>',fx:'<path d="M15 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM5 20 16 9"/><path d="M19 13l.7 1.3L21 15l-1.3.7L19 17l-.7-1.3L17 15l1.3-.7z"/>',er:'<path d="M20 20H9L4 15a2 2 0 0 1 0-2.8l9-9a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L12 18"/><path d="M8.5 8.5l7 7"/>'};
 function ic(k,s){return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICO[k]+'</svg>'}
 /* ---------- vinculación ---------- */
-(function(){var h=location.hash.replace(/^#/,'');if(h.indexOf('v1.')===0){try{var j=JSON.parse(new TextDecoder().decode(unb64u(h.slice(3))));if(j&&j.u&&j.k&&j.b&&j.s){P={u:String(j.u).replace(/\/+$/,''),k:j.k,b:j.b,s:j.s,n:j.n||'RAY ONE',dev:(ls(KEY)||{}).dev||'',ag:j.ag&&typeof j.ag==='object'?j.ag:null};ls(KEY,P);ls(SENT,[])}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
+(function(){var h=location.hash.replace(/^#/,'');if(h.indexOf('v1.')===0){try{var j=JSON.parse(new TextDecoder().decode(unb64u(h.slice(3))));if(j&&j.u&&j.k&&j.b&&j.s){P={u:String(j.u).replace(/\/+$/,''),k:j.k,b:j.b,s:j.s,n:j.n||'RAY ONE',dev:(ls(KEY)||{}).dev||'',ag:j.ag&&typeof j.ag==='object'?j.ag:null,md:typeof j.md==='string'?j.md.slice(0,400):''};ls(KEY,P);ls(SENT,[])}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
  if(!P)P=ls(KEY)})();
 /* ---------- motor de RAY Scanner (el mismo de la computadora) ---------- */
 var CORE=$('coreSrc').textContent,K=(new Function(CORE+'\nreturn RAYSCAN_CORE()'))();
@@ -947,7 +989,7 @@ function home(){if(!P)return menu();show('home');var el=$('home');
   +(PG.length?'<div class="card draft"><img src="'+(PG[0].thumb||'')+'" alt=""><div><b>Escaneo sin enviar</b><small>'+PG.length+(PG.length===1?' página':' páginas')+'</small></div><button class="btn pri" data-a="resume">Continuar</button></div>':'')
   +'<button class="big" data-a="scan"><span>'+ic('cam',30)+'</span><div><b>Escanear documento</b><small>Detecta la hoja, la endereza y la deja nítida</small></div></button>'
   +'<div class="sec"><label>🖼️ Fotos de la galería<small>Se recortan igual</small><input type="file" accept="image/*" multiple id="impImg"></label><label>📄 Archivo PDF<small>Se envía tal cual</small><input type="file" accept="application/pdf,.pdf" multiple id="impPdf"></label></div>'
-  +'<section class="card"><h2>Enviados<em>se actualiza solo</em></h2><ul class="sent" id="sent">'+(L.length?L.map(function(x){var s=EST[x.e]||EST.pendiente,d=new Date(x.t);return '<li class="'+(x.e==='entregado'?'ok':x.e==='subiendo'?'err':'')+'"><i>'+s[0]+'</i><div><b>'+E(x.n)+'</b><small>'+x.c+(x.c===1?' archivo':' archivos')+' · '+d.toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+s[1]+'</small></div></li>'}).join(''):'<li class="empty">Aún no has enviado nada.</li>')+'</ul></section>'
+  +'<section class="card"><h2>Enviados<em>se actualiza solo</em></h2><ul class="sent" id="sent">'+(L.length?L.map(function(x){var s=EST[x.e]||EST.pendiente,d=new Date(x.t);return '<li class="'+(x.e==='entregado'?'ok':x.e==='subiendo'?'err':'')+'"><i>'+s[0]+'</i><div><b>'+E(x.n)+'</b><small>'+x.c+(x.c===1?' archivo':' archivos')+' · '+d.toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+s[1]+'</small>'+(x.ds?'<small class="sds">➜ '+E(x.ds)+'</small>':'')+'</div></li>'}).join(''):'<li class="empty">Aún no has enviado nada.</li>')+'</ul></section>'
   +'</div>';stHTML()}
 /* ---------- cámara con detección en vivo ---------- */
 var STREAM=null,TRACK=null,LIVE={q:null,ok:false,stable:0,t:0},AUTO=ls('rayPuenteAuto')!==false,TORCH=false,LOOP=0,CAPT=false;
@@ -1005,12 +1047,12 @@ var FT={};function fltThumbs(pg){var key=pg.id+JSON.stringify(pg.quad)+pg.rot;if
  Object.keys(FT.u||{}).forEach(function(k){var s=document.querySelector('[data-ft="'+k+'"]');if(s)s.style.backgroundImage='url('+FT.u[k]+')'})}
 function upd(pg){pg.prev='';edit();refresh(pg).then(function(){if(PG[CUR]===pg)edit()})}
 /* ---------- limpieza (sombras, pliegues, traspaso, dedos, manchas, moiré, borrador) ---------- */
-var FX_AUTO={sh:85,pl:45,tr:45,dd:1,mn:1},CMP=false;function QA(s){return [].slice.call(document.querySelectorAll(s))}
+var FX_AUTO={sh:85,pl:45,tr:45,dd:1,mn:1,pf:1},CMP=false;function QA(s){return [].slice.call(document.querySelectorAll(s))}
 function fxPanel(pg){var f=pg.fx||{},n=f.mk?f.mk.length:0;function sl(k,l,d){var v=f[k]||0;return '<label class="fxs"><span>'+l+'<small>'+d+'</small></span><input type="range" min="0" max="100" step="5" value="'+v+'" data-fx="'+k+'"><output>'+(v?v+' %':'No')+'</output></label>'}
  function tg(k,ico,l){return '<button data-a="fxt" data-v="'+k+'" class="'+(f[k]?'on':'')+'"><b>'+ico+'</b>'+l+'</button>'}
  return '<div class="fxp"><div class="fxr"><button class="fxa" data-a="fxauto">✨ Limpieza inteligente</button><button class="fxb'+(n?' on':'')+'" data-a="erase">'+ic('er',17)+'Borrador'+(n?' · '+n:'')+'</button>'+(pg.fx?'<button class="fxb" data-a="fxoff">Quitar</button>':'')+'</div>'
   +sl('sh','Sombras y reflejos','fondo blanco parejo')+sl('pl','Arrugas y pliegues','hoja plana')+sl('tr','Texto traspasado','tinta del reverso')
-  +'<div class="fxt">'+tg('dd','✋','Dedos')+tg('mn','•','Manchas')+tg('mo','〰','Moiré')+'</div>'
+  +'<div class="fxt">'+tg('dd','✋','Dedos')+tg('pf','⭘','Perforaciones')+tg('mn','•','Manchas')+tg('mo','〰','Moiré')+'</div>'
   +(PG.length>1?'<button class="fxall" data-a="fxall">Usar esta limpieza en todas las páginas</button>':'')+'</div>'}
 /* borrador inteligente: se pinta sobre la hoja; «Todo» rellena con el papel de alrededor,
    «Solo color» quita tinta de color, resaltador y manchas pero respeta el texto negro impreso */
@@ -1058,23 +1100,32 @@ var PDFLONG=2800;
 function paperLong(pw,ph){var r=Math.max(pw,ph)/Math.min(pw,ph),T=[[1.2941,792],[1.4142,841.89],[1.5455,612],[1.5741,963.78],[1.6471,1008]],b=null,be=0.02;T.forEach(function(t){var e=Math.abs(r/t[0]-1);if(e<be){be=e;b=t}});return b?b[1]:792}
 function buildPdf(name,onp){var pages=[],n=PG.length;return PG.reduce(function(p,pg,i){return p.then(function(){onp&&onp(i+1,n);if(pg.pdf)return;return renderPg(pg,PDFLONG).then(function(c){return cblob(c,'image/jpeg',0.93).then(function(b){return b.arrayBuffer()}).then(function(ab){var pw=c.width,ph=c.height,lg=paperLong(pw,ph),W=pw*lg/Math.max(pw,ph),Hh=ph*lg/Math.max(pw,ph);pages.push({jpg:new Uint8Array(ab),pw:pw,ph:ph,W:W,H:Hh,x:0,y:0,w:W,h:Hh})})})})},Promise.resolve()).then(function(){if(!pages.length)throw new Error('Sin páginas escaneadas.');return run('pdf',{pages:pages,title:name})})}
 /* ---------- enviar ---------- */
+var DST_K='rayPuenteDestino_v1';
+var DSTS=[['gisena','🧪','Gisena Lab · Análisis','Resultados de laboratorio'],['bitacoras','📒','Bitácoras','Bitácoras y registros diarios'],['bta','🗄️','Bitácoras archivadas','Bitácora terminada a su expediente, con código juliano'],['rastreo','🔗','Rastreo · Bitácoras hechas','Controles de rastreo ya llenados'],['capacitaciones','🎓','Capacitaciones','Listas de asistencia, constancias, material'],['mip','🪲','Control Integral de Plagas','Documentación MIP o evidencia de un servicio'],['limpieza','🧽','Limpieza y desinfección','Evidencia de una limpieza o verificación'],['ambiental','🧫','Monitoreo ambiental','Evidencia de una muestra'],['audit','📋','Auditoría','Evidencia de un punto de auditoría'],['lote','🏷️','Trazabilidad · Lote','Expediente de un lote'],['sds','⚗️','Hoja de seguridad','Hojas de datos de seguridad (SDS)'],['srrc','📁','SENASICA · Índice SRRC','Carpeta del Índice SRRC']];
+function dstList(){var ok=P&&P.md?String(P.md).split(','):null;return DSTS.filter(function(d){return !ok||ok.indexOf(d[0])>=0})}
+function dstOf(id){return DSTS.filter(function(d){return d[0]===id})[0]||null}
+function dstHTML(){var cur=sendScr.dst==null?((ls(DST_K)||{}).id||''):sendScr.dst;if(cur&&!dstList().some(function(d){return d[0]===cur}))cur='';sendScr.dst=cur;
+ var it=function(id,ico,n,d){return '<button type="button" class="dsi'+(cur===id?' on':'')+'" data-a="dst" data-v="'+id+'" role="radio" aria-checked="'+(cur===id)+'"><i>'+ico+'</i><span><b>'+E(n)+'</b><small>'+E(d)+'</small></span></button>'};
+ return '<div class="dsf"><span class="dsl">¿A qué módulo de RAY ONE va?</span><div class="dsg" role="radiogroup">'+it('','🖥️','Decidir en la computadora','Lo eliges al recibirlo')+dstList().map(function(d){return it(d[0],d[1],d[2],d[3])}).join('')+'</div>'
+  +'<label class="f"><span>Nota para quien lo recibe (opcional)</span><input id="dnota" maxlength="140" placeholder="Ej. Reporte de servicio de noviembre" value="'+E(sendScr.nota||'')+'"></label>'
+  +'<p class="dsh">En la computadora se abre «Enviar a módulo» con este destino ya elegido; ahí se completan los datos y se confirma. Nada se guarda en el módulo sin esa confirmación.</p></div>'}
 function defName(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return 'Escaneo '+p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())}
 function sendScr(){show('snd');var el=$('snd');el.innerHTML='<div class="hd"><div class="brand"><button class="cb" data-a="back-ed" style="background:rgba(255,255,255,.14);color:#fff;border:0">‹</button><div><h1>Listo para enviar</h1><p>'+PG.length+(PG.length===1?' página':' páginas')+' · a '+E(P.n)+'</p></div></div></div><div class="wrap">'
  +'<div class="card"><div class="grid">'+PG.map(function(p,i){return '<figure><img src="'+(p.thumb||'')+'" alt=""><figcaption>'+(i+1)+(p.pdf?' · PDF':'')+'</figcaption></figure>'}).join('')+'</div>'
  +'<label class="f"><span>Nombre del documento</span><input id="nm" maxlength="80" placeholder="'+E(defName())+'" value="'+E(sendScr.nm||'')+'"></label>'
- +'<label class="f"><span>Nombre de este celular (lo verás en RAY ONE)</span><input id="dev" maxlength="40" placeholder="Ej. Celular de Raymundo" value="'+E(P.dev||'')+'"></label>'
+ +dstHTML()+'<label class="f"><span>Nombre de este celular (lo verás en RAY ONE)</span><input id="dev" maxlength="40" placeholder="Ej. Celular de Raymundo" value="'+E(P.dev||'')+'"></label>'
  +'<div class="prog"><i id="pb"></i></div><p class="msg" id="msg">Se cifra en este celular antes de enviarse. Llega aunque la computadora esté apagada ahora: espera en la cola.</p>'
  +'<div class="acts"><button class="btn pri wide" data-a="send" id="sendB">⬆ Enviar a RAY ONE</button><button class="btn wide" data-a="pdf">📄 Guardar PDF en el celular</button></div></div></div>'}
 function say(t,c){var m=$('msg');if(m){m.className='msg'+(c?' '+c:'');m.textContent=t}}
-function send(){if(BUSY||!PG.length)return;var nm=($('nm').value||'').trim()||defName(),dev=($('dev').value||'').trim();sendScr.nm=nm;P.dev=dev;ls(KEY,P);
+function send(){if(BUSY||!PG.length)return;var nm=($('nm').value||'').trim()||defName(),dev=($('dev').value||'').trim();sendScr.nm=nm;sendScr.nota=(($('dnota')||{}).value||'').trim();P.dev=dev;ls(KEY,P);ls(DST_K,{id:sendScr.dst||''});
  BUSY=true;$('sendB').disabled=true;var id=rid(16),parts=[],total=0,done=0,bar=$('pb');say('Preparando y cifrando en el celular…');
  PG.reduce(function(p,pg,i){return p.then(function(){return pg.blob.arrayBuffer().then(function(ab){var u=new Uint8Array(ab);if(u.length>MAXB)throw new Error('La página '+(i+1)+' pesa más de 50 MB.');return crypto.subtle.digest('SHA-256',u).then(function(h){return seal(u).then(function(enc){var x={p:P.b+'/'+id+'/'+i+'.bin',n:(pg.pdf?(pg.name||'documento')+'.pdf':'pagina-'+(i+1)+'.jpg'),t:pg.pdf?'application/pdf':'image/jpeg',s:u.length,h:hex(h),enc:enc};
    if(!pg.pdf){x.q=K.order(pg.quad).map(function(a){return [+a[0].toFixed(5),+a[1].toFixed(5)]});x.f=pg.filter;x.r=pg.rot;x.a=pg.adj;x.au=pg.auto?1:0;var fz=K.fxSafe(pg.fx);if(fz)x.fx=fz}parts.push(x);total+=enc.length})})})})},Promise.resolve())
- .then(function(){var meta={v:1,nombre:nm,disp:dev||'Celular',creado:new Date().toISOString(),partes:parts.map(function(x){var o={p:x.p,n:x.n,t:x.t,s:x.s,h:x.h};if(x.q){o.q=x.q;o.f=x.f;o.r=x.r;o.a=x.a;o.au=x.au;if(x.fx)o.fx=x.fx}return o})},js=JSON.stringify(meta);if(js.length>140000)throw new Error('Hay demasiados trazos del borrador para enviarlos juntos. Simplifica el borrado o envía menos páginas por documento.');return seal(new TextEncoder().encode(js))})
+ .then(function(){var meta={v:1,nombre:nm,disp:dev||'Celular',creado:new Date().toISOString(),dest:sendScr.dst?{id:sendScr.dst,nota:String(sendScr.nota||'').slice(0,140)}:undefined,partes:parts.map(function(x){var o={p:x.p,n:x.n,t:x.t,s:x.s,h:x.h};if(x.q){o.q=x.q;o.f=x.f;o.r=x.r;o.a=x.a;o.au=x.au;if(x.fx)o.fx=x.fx}return o})},js=JSON.stringify(meta);if(js.length>140000)throw new Error('Hay demasiados trazos del borrador para enviarlos juntos. Simplifica el borrado o envía menos páginas por documento.');return seal(new TextEncoder().encode(js))})
  .then(function(m){say('Avisando a la cola…');return rpc('ray_puente_encolar',{p_buzon:P.b,p_id:id,p_meta:b64u(m),p_partes:parts.length,p_bytes:total})})
  .then(function(){return parts.reduce(function(p,x,i){return p.then(function(){say('Subiendo '+(i+1)+' de '+parts.length+'…');return upload(x.p,x.enc,function(l){bar.style.width=Math.round((done+l)/total*100)+'%'}).then(function(){done+=x.enc.length;bar.style.width=Math.round(done/total*100)+'%'})})},Promise.resolve())})
- .then(function(){return rpc('ray_puente_listo',{p_buzon:P.b,p_id:id})}).then(function(){var L=ls(SENT)||[];L.unshift({id:id,n:nm,c:parts.length,t:Date.now(),e:'pendiente'});ls(SENT,L.slice(0,30));
-  PG=[];CUR=0;sendScr.nm='';saveDraft();BUSY=false;toast('Enviado. RAY ONE lo recibirá aunque la computadora esté apagada ahora.');home();ping();check()})
+ .then(function(){return rpc('ray_puente_listo',{p_buzon:P.b,p_id:id})}).then(function(){var L=ls(SENT)||[];L.unshift({id:id,n:nm,c:parts.length,t:Date.now(),e:'pendiente',ds:sendScr.dst&&dstOf(sendScr.dst)?dstOf(sendScr.dst)[2]:''});ls(SENT,L.slice(0,30));
+  PG=[];CUR=0;sendScr.nm='';sendScr.nota='';sendScr.dst=null;saveDraft();BUSY=false;toast('Enviado. RAY ONE lo recibirá aunque la computadora esté apagada ahora.');home();ping();check()})
  .catch(function(e){BUSY=false;var b=$('sendB');if(b)b.disabled=false;var t=String(e&&e.message||e);say(/buzon/.test(t)?'Este celular ya no está vinculado. Escanea un código nuevo desde RAY ONE.':/llena/.test(t)?'La cola está llena: abre RAY ONE en la computadora para que reciba lo pendiente.':/Sin conexión|Failed to fetch|NetworkError|Load failed/i.test(t)?'Sin conexión. Revisa la señal y vuelve a tocar «Enviar»; tu escaneo sigue aquí.':'No se pudo enviar: '+t,'bad')})}
 function savePdf(btn){var nm=(($('nm')||{}).value||'').trim()||defName();btn.disabled=true;buildPdf(nm,function(i,n){say('Armando PDF: página '+i+' de '+n+'…')}).then(function(u){var f=new File([u],nm.replace(/[\\/:*?"<>|]+/g,'_')+'.pdf',{type:'application/pdf'});btn.disabled=false;say('PDF listo ('+size(u.length)+').');
   if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:nm}).catch(function(){});var a=document.createElement('a'),url=URL.createObjectURL(f);a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000)})
@@ -1184,11 +1235,12 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-a]')
   case 'left':if(CUR>0){var t=PG[CUR];PG[CUR]=PG[CUR-1];PG[CUR-1]=t;CUR--;saveDraft();edit()}return;
   case 'del':if(!confirm('¿Borrar esta página?'))return;PG.splice(CUR,1);saveDraft();if(!PG.length){TOOL='';return home()}return edit(Math.min(CUR,PG.length-1));
   case 'next':TOOL='';return sendScr();
-  case 'back-ed':sendScr.nm=($('nm')||{}).value||'';return edit();
+  case 'back-ed':sendScr.nm=($('nm')||{}).value||'';sendScr.nota=(($('dnota')||{}).value||'');return edit();
   case 'crop-x':CR=null;return edit();
   case 'crop-ok':if(CR){var q=CR.q,area=Math.abs((q[0][0]*q[1][1]-q[1][0]*q[0][1])+(q[1][0]*q[2][1]-q[2][0]*q[1][1])+(q[2][0]*q[3][1]-q[3][0]*q[2][1])+(q[3][0]*q[0][1]-q[0][0]*q[3][1]))/2;if(area<0.02){toast('El recorte es demasiado pequeño.');return}CR.pg.quad=K.order(q);CR.pg.auto=false;var p2=CR.pg;CR=null;return upd(p2)}return;
   case 'crop-auto':if(!CR)return;var pp=CR.pg,keep=pp.quad;toast('Buscando la hoja…');autoDetect(pp).then(function(){if(!CR)return;CR.q=K.order(pp.quad).map(function(x){return x.slice()});pp.quad=keep;cpoly()});return;
   case 'crop-all':if(CR){CR.q=FULL.map(function(x){return x.slice()});cpoly()}return;
+  case 'dst':sendScr.dst=v||'';[].forEach.call(document.querySelectorAll('.dsi'),function(x){var on=x.dataset.v===sendScr.dst;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});return;
   case 'send':return send();case 'pdf':return savePdf(b);
   case 'unlink':if(!confirm('¿Desvincular este celular? Lo que ya está en la cola se queda ahí hasta que RAY ONE lo reciba.'))return;rpc('ray_puente_revocar',{p_buzon:P.b}).catch(function(){}).then(function(){localStorage.removeItem(KEY);P=null;CK=null;menu()});return}});
 document.addEventListener('change',function(e){var t=e.target;if(t.id==='galIn'||t.id==='impImg'||t.id==='impPdf'||t.id==='fbIn'||t.id==='hdIn'){var fs=t.files;if(t.id==='hdIn'&&$('cam').classList.contains('on')&&!STREAM)setTimeout(camOpen,300);if(t.id==='galIn'||t.id==='fbIn'||t.id==='hdIn'){[].slice.call(fs).forEach(function(f){if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name))importFiles([f]);else addBlobs([f])})}else{camClose();importFiles(fs)}t.value=''}
